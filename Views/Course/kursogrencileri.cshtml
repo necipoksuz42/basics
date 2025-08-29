@@ -1,0 +1,38 @@
+@model basics.Models.Course
+
+<h2>@Model.Title Kursuna Kayıtlı Öğrenciler</h2>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>#</th>
+            <th>Ad Soyad</th>
+            <th>Email</th>
+            <th>Telefon</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (Model.KursKayits != null && Model.KursKayits.Any())
+        {
+            int index = 1;
+            foreach (var kayit in Model.KursKayits)
+            {
+                <tr>
+                    <td>@index</td>
+                    <td>@kayit.User.Name</td>
+                    <td>@kayit.User.Email</td>
+                    <td>@kayit.User.Phone</td>
+                </tr>
+                index++;
+            }
+        }
+        else
+        {
+            <tr>
+                <td colspan="4">Bu kursa kayıtlı öğrenci bulunamadı.</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<a asp-controller="Course" asp-action="dbkurslist" class="btn btn-secondary">← Kurs Listesine Dön</a>

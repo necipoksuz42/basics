@@ -1,0 +1,40 @@
+@model basics.Models.Users 
+@using Microsoft.AspNetCore.Mvc.Rendering
+
+<h1 class="h4">Öğrenci güncelleme ekranı</h1>
+<hr>
+<div class="row">
+    <div class="col-8">
+
+    <form asp-action="editogrenci" method="post">
+        <input type="hidden" asp-for="Id"/>
+        <div class="mb-3">
+            <label class="form-label">Name</label>
+            <input asp-for="Name" class="form-control" />
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Email</label>
+            <input asp-for="Email" class="form-control" />
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Phone</label>
+            <input asp-for="Phone"  class="form-control" />
+        </div>
+
+        <button type="submit" class="btn btn-primary">Kaydetmek</button>
+    </form>
+    </div>
+    <div class="col-4">
+        <h4>Kurslar</h4> 
+        <hr>
+        <ul>
+            @foreach(var item in @Model.KursKayits)
+            {
+                <li>@item.Course.Title</li>
+            }
+        </ul>
+
+    </div>
+
+
+</div>

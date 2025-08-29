@@ -1,0 +1,15 @@
+@model basics.Models.Course
+@using Microsoft.AspNetCore.Mvc.Rendering
+
+<h1 class="h4">Kurs Ekle</h1>
+
+<form asp-action="CreateCourse" method="post">
+    <div class="mb-3">
+        <label class="form-label">Title</label>
+        <input asp-for="Title" class="form-control" />
+    </div>
+
+
+    <button type="submit" class="btn btn-primary">Kaydet</button>
+</form>
+

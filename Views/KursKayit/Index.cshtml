@@ -1,0 +1,31 @@
+@model IEnumerable<KursKayit>
+
+    <h2>Öğrenci Listesi</h2>
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th style="width: 150px;">@Html.DisplayNameFor(m=>m.KursKayitId)</th>
+                <th>@Html.DisplayNameFor(m=>m.User.Name)</th>
+                <th>@Html.DisplayNameFor(m=>m.Course.Title)</th>
+                <th style="width: 150px;"></th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach(var item in Model)
+            {
+                <tr>
+                    <td>@item.KursKayitId</td>
+                    <td>@item.User.Name</td>
+                    <td>@item.Course.Title</td>
+                    <td>
+
+                        <a asp-controller="Course" asp-action="editogrenci" asp-route-id="@item.UserId" class="btn btn-sm btn-primary">Edit</a>
+
+                        <a asp-action="Delete" asp-route-id="@item.KursKayitId" class="btn btn-sm btn-danger">Sil</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+
+    </table>

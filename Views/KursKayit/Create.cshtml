@@ -1,0 +1,22 @@
+@model KursKayit
+
+@using Microsoft.AspNetCore.Mvc.Rendering
+
+<h1 class="h4">Kurs Kaydı Ekle</h1>
+
+<form asp-controller="KursKayit" asp-action="Create" method="post">
+    <div class="mb-3">
+        <label asp-for="UserId" class="form-label">Öğrenci</label>
+        <select asp-for="UserId" asp-items="ViewBag.Users" class="form-control">
+            <option value="">Seçiniz</option>
+        </select>
+    </div>
+    <div class="mb-3">
+        <label asp-for="CourseId" class="form-label">Kurs</label>
+        <select asp-for="CourseId" asp-items="ViewBag.Kurslar" class="form-control">
+            <option value="">Seçiniz</option>
+        </select>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Kaydet</button>
+</form>

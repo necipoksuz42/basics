@@ -1,0 +1,33 @@
+        <nav class="navbar navbar-expand-sm navbar-dark bg-primary">
+            <div class="container">
+                <a class="navbar-brand" asp-controller="Home" asp-action="Index" >CourseApp</a>
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a href="/" class="nav-link">Home</a>
+                    </li>
+                     <li class="nav-item"></li>
+                        <a class="navbar-brand" asp-controller="Course" asp-action="dbkurslist" class="nav-link" >Kurslar</a>
+                    </li>
+
+                    <li class="nav-item"></li>
+                        <a class="navbar-brand" asp-controller="Course" asp-action="createcourse" class="nav-link" >Kurs Ekle</a>
+                    </li>
+
+
+                     <li class="nav-item">
+                            <a class="navbar-brand" asp-controller="Course" asp-action="ogrenci" class="nav-link" >Öğrenciler</a> 
+                    </li>     
+
+
+                    <li class="nav-item">
+                            <a class="navbar-brand" asp-controller="Course" asp-action="Apply" class="nav-link" >Öğrenci Kayıt</a> 
+                    </li>      
+
+                    <li class="nav-item">
+                            <a class="navbar-brand" asp-controller="KursKayit" asp-action="Index" class="nav-link" >Kursa Kayıt</a> 
+                    </li>      
+
+                </ul>
+            </div>
+
+        </nav>
